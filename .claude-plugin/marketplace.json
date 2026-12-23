@@ -1,0 +1,14 @@
+{
+  "name": "moire",
+  "owner": {
+    "name": "Luy Woosang (류우상)"
+  },
+  "description": "Korean writing skills by Luy Woosang. 한국어 글쓰기 스킬 모음.",
+  "plugins": [
+    {
+      "name": "demoire",
+      "source": "./",
+      "description": "번역투·AI 투 한국어 교정 스킬"
+    }
+  ]
+}
