@@ -6,7 +6,7 @@
 
 이름은 사진 처리에서 모아레를 걷어 내는 일(demoiré)에서 따왔습니다. 모아레는 두 격자가 겹쳐 생기는 간섭 무늬입니다. 번역투도 두 언어의 구조가 겹쳐 생긴 무늬라서, 원래 그림(뜻과 말투)은 두고 그 무늬만 걷어 냅니다.
 
-> **In English.** *demoire*: just as demoiréing removes the interference pattern two overlapping grids leave on an image, this skill removes the pattern another language's structure leaves on Korean. A Claude skill that fixes translationese and AI-flavored Korean. It diagnoses each awkward sentence against 17 named types drawn from Korean translation studies, fixes only what a type covers, labels every change with its type, and checks that meaning, politeness level and speech act (apology, promise, guess) stay the same. It does not impose a house style.
+> **In English.** *demoire*: just as demoiréing removes the interference pattern two overlapping grids leave on an image, this skill removes the pattern another language's structure leaves on Korean. A Claude skill that fixes translationese and AI-flavored Korean. It diagnoses each awkward sentence against 17 named types drawn from Korean translation studies, fixes only what a type covers, labels every change with its type, and checks that meaning, politeness level and speech act (apology, promise, guess) stay the same. It does not impose a house style; your own terms, voice and pet peeves live in separate rule files that you plug in.
 
 「자연스럽게 고쳐 줘」라고만 하면 모델은 느낌대로 고칩니다. 이 스킬은 한국 번역학 연구가 정리한 번역투 유형으로 먼저 진단하고, 유형마다 정해 둔 원칙으로 고칩니다. 고친 곳마다 어떤 유형이었는지 표시하고, 뜻이 바뀌지 않았는지 검산합니다.
 
@@ -51,7 +51,7 @@
 ## 하지 않는 것
 
 - 맞춤법·띄어쓰기 검사기가 아닙니다. 규범이 갈리는 표기는 건드리지 않고, 명백한 오타만 고칩니다.
-- 특정 작가의 문체를 흉내 내지 않습니다. 원래 글의 말투(합니다체, 해요체, 한다체)를 지킵니다.
+- 특정 작가의 문체를 흉내 내지 않습니다. 원래 글의 말투(합니다체, 해요체, 한다체)를 지킵니다. 내가 정해 둔 말투는 「내 말투로」라고 하거나 새 글을 부탁할 때만 씁니다.
 - 지어낸 순우리말로 바꾸지 않습니다.
 
 ## 설치
@@ -84,10 +84,30 @@ git clone https://github.com/moire-luy/demoire.git ~/.claude/skills/demoire
 - 「이 글 번역투 고쳐 줘」
 - 「어색한 문장 자연스러운 한국어로 다듬어 줘」
 - 「한국어 워싱해 줘」
+- 「내 말투 설정해 줘」, 「이 표현 쓰지 마, 규칙으로 넣어 줘」
 
 결과는 고친 글 전체, 고친 곳과 유형, 일부러 고치지 않은 곳, 확인이 필요한 곳 순으로 나옵니다. 고친 글만 원하면 「고친 글만」이라고 덧붙이세요.
 
 실제로 돌려 본 결과는 [`examples/`](examples/)에 있습니다.
+
+## 내 규칙 끼우기
+
+회사에서 쓰는 용어와 내 말투는 사람마다 다릅니다. 그래서 본체에 넣지 않고 규칙 파일로 따로 끼웁니다. 규칙 파일이 없어도 그대로 쓸 수 있습니다.
+
+**말투 정하기.** 「내 말투 설정해 줘」라고 하면 어디에 쓰는 글인지, 누가 읽는지부터 묻습니다. 써 둔 글이 있으면 붙여 넣고, 없으면 예문 가운데 내 글 같은 것을 고릅니다.
+
+```text
+일정이 밀렸다고 알릴 때, 어느 쪽이 내 글 같나요?
+ 가  일정이 하루 밀렸습니다. 내일 오전 10시까지 보내겠습니다.
+ 나  기다리게 해서 죄송해요. 일정이 하루 밀려서 내일 오전 10시까지 보내 드릴게요.
+ 다  일정 하루 지연. 내일 오전 10시 발송.
+```
+
+**지적을 규칙으로 넣기.** 「이 표현 쓰지 마」라고 하면 이번만인지, 회사 글에서 늘 그런지, 내 글 전부인지 묻고 저장합니다. 예전 규칙과 부딪치면 덮어쓰지 않고 먼저 묻습니다.
+
+**규칙 파일이 있는 곳.** 내 컴퓨터의 `~/.demoire/`에 `공통.md`, `회사.md`, `개인.md`처럼 저장합니다. 보통 글로 적혀 있어서 직접 열어 고칠 수 있습니다. 붙여 넣은 글의 원문은 저장하지 않습니다. 본보기는 [`templates/rules.example.md`](templates/rules.example.md), 자세한 규칙은 [`references/rules.md`](references/rules.md)에 있습니다.
+
+규칙은 용어와 표현을 정할 뿐 뜻, 숫자, 인용은 바꾸지 못합니다.
 
 ## 저장소 구조
 
@@ -97,6 +117,8 @@ references/quick.md       한 장 요약: 관문, 유형별 신호, 검산
 references/types.md       17개 유형의 진단 신호, 고치는 원칙, 예외, 예시, 근거
 references/principles.md  고칠 때 지키는 원칙과 그 이유
 references/sources.md     참고문헌과 확인 수준
+references/rules.md       내 규칙 끼우기: 말투 설정, 지적을 규칙으로 넣기
+templates/                규칙 파일 본보기
 examples/                 시험 입력과 실행 결과, 뜻 검산 기록
 assets/                   README 이미지, 글자와 로고 원본(SVG)
 ```
@@ -121,7 +143,7 @@ assets/                   README 이미지, 글자와 로고 원본(SVG)
 
 ## 비슷한 도구와 다른 점
 
-AI 투를 걷어 내는 스킬은 이미 여럿 있습니다. 대개 특정 문체를 목표로 삼고 문장 전체를 다시 씁니다. 이 스킬은 목표 문체가 없습니다. 원래 글의 말투를 지킨 채, 이름 붙은 유형만 고치고 무엇을 왜 고쳤는지 남깁니다. 그래서 업무 메일이나 기술 문서처럼 손을 덜 대야 하는 글에 맞습니다.
+AI 투를 걷어 내는 스킬은 이미 여럿 있습니다. 대개 특정 문체를 목표로 삼고 문장 전체를 다시 씁니다. 이 스킬의 본체에는 목표 문체가 없습니다. 원래 글의 말투를 지킨 채, 이름 붙은 유형만 고치고 무엇을 왜 고쳤는지 남깁니다. 그래서 업무 메일이나 기술 문서처럼 손을 덜 대야 하는 글에 맞습니다.
 
 ## 만든 사람
 
