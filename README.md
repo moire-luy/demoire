@@ -128,6 +128,7 @@ AI 투를 걷어 내는 스킬은 이미 여럿 있습니다. 대개 특정 문�
 류우상 (Luy Woosang)
 
 - GitHub: [moire-luy](https://github.com/moire-luy)
+- LinkedIn: [woosang-luy](https://www.linkedin.com/in/woosang-luy/)
 
 ## 라이선스
 
