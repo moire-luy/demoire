@@ -1,7 +1,7 @@
 {
   "name": "demoire",
   "description": "번역투·AI 투 한국어를 번역학 유형으로 진단하고 뜻은 그대로 둔 채 자연스러운 한국어로 고친다. Diagnoses translationese and AI-style Korean by named types and fixes it without changing meaning.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": { "name": "Luy Woosang (류우상)" },
   "license": "MIT",
   "skills": "."
