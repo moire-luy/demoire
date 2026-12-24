@@ -12,6 +12,8 @@
 
 ![같은 단락을 번역투와 고친 한국어로 나란히 놓은 비교](assets/before-after.png)
 
+도움이 됐다면 스타를 눌러 주세요. 이상하게 고친 문장이 있으면 [이슈](https://github.com/moire-luy/demoire/issues)로 알려 주세요.
+
 ## 무엇을 고치나
 
 17개 유형을 봅니다. 자세한 진단 신호와 예시는 [`references/types.md`](references/types.md)에 있습니다.
